@@ -1,0 +1,29 @@
+class Solution:
+    def evalRPN(self, tokens):
+        stack = []
+
+        for x in tokens:
+            if x == "+":
+                b = stack.pop()
+                a = stack.pop()
+                stack.append(a + b)
+
+            elif x == "-":
+                b = stack.pop()
+                a = stack.pop()
+                stack.append(a - b)
+
+            elif x == "*":
+                b = stack.pop()
+                a = stack.pop()
+                stack.append(a * b)
+
+            elif x == "/":
+                b = stack.pop()
+                a = stack.pop()
+                stack.append(abs(a) // abs(b) * (1 if a * b >= 0 else -1))
+
+            else:
+                stack.append(int(x))
+
+        return stack.pop()
