@@ -1,0 +1,28 @@
+class Solution:
+    def wordBreak(self, s, wordDict):
+        words = set(wordDict)
+        memo = {}
+
+        def dfs(start):
+            if start == len(s):
+                return [""]
+
+            if start in memo:
+                return memo[start]
+
+            ans = []
+
+            for end in range(start + 1, len(s) + 1):
+                word = s[start:end]
+
+                if word in words:
+                    for sentence in dfs(end):
+                        if sentence:
+                            ans.append(word + " " + sentence)
+                        else:
+                            ans.append(word)
+
+            memo[start] = ans
+            return ans
+
+        return dfs(0)
